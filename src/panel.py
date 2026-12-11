@@ -98,13 +98,16 @@ def checkpoint_valid(panel: Panel) -> np.ndarray:
     return idx[None, :] <= panel.last_slot[:, None]
 
 
-def checkpoint_vwap(panel: Panel) -> np.ndarray:
+def checkpoint_vwap(panel: Panel, price: str = "typical") -> np.ndarray:
     """Cumulative market-hours VWAP from 09:30 up to each checkpoint (D x 13).
 
     VWAP uses the bar typical price (H+L+C)/3 weighted by volume, as in the authors'
-    reference implementation (Concretum Group Python backtest, Step 2).
+    reference implementation (Concretum Group Python backtest, Step 2). ``price='close'``
+    weights the bar close instead (sensitivity check; the paper does not state the price).
     """
-    typical = (panel.high + panel.low + panel.close) / 3.0
+    if price not in ("typical", "close"):
+        raise ValueError("price must be 'typical' or 'close'")
+    typical = (panel.high + panel.low + panel.close) / 3.0 if price == "typical" else panel.close
     vol = np.nan_to_num(panel.volume, nan=0.0)
     pv = np.nan_to_num(typical * panel.volume, nan=0.0)
     cum_pv, cum_v = np.cumsum(pv, axis=1), np.cumsum(vol, axis=1)

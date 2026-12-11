@@ -51,12 +51,12 @@ class BacktestResult:
     trades: pd.DataFrame
 
 
-def prepare_inputs(panel: Panel) -> Inputs:
+def prepare_inputs(panel: Panel, vwap_price: str = "typical") -> Inputs:
     """Derive checkpoint prices, VWAP and daily series from a session panel."""
     return Inputs(
         dates=panel.dates,
         price=checkpoint_prices(panel),
-        vwap=checkpoint_vwap(panel),
+        vwap=checkpoint_vwap(panel, vwap_price),
         day_open=panel.day_open,
         day_close=panel.day_close,
         exit_price=panel.day_close,

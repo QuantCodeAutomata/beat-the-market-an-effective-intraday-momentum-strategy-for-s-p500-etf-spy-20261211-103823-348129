@@ -24,7 +24,7 @@ def main() -> None:
     worst = both.nsmallest(10, "sp500_pct").copy()
     worst["paper_sp500_pct"] = [reference.WORST_QUARTERS.get(f"{p.year}Q{p.quarter}", (float("nan"),) * 2)[0] for p in worst.index]
     worst["paper_strategy_pct"] = [reference.WORST_QUARTERS.get(f"{p.year}Q{p.quarter}", (float("nan"),) * 2)[1] for p in worst.index]
-    worst.index = worst.index.astype(str)
+    worst.index = pd.RangeIndex(1, len(worst) + 1, name="rank_by_sp500_return")
     save_table("exp13_worst_quarters", worst)
     neg = both[both["sp500_pct"] < 0]
     save_json("exp13_summary", {"n_quarters": len(both), "n_sp500_negative": len(neg),
