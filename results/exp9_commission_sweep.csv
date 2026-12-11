@@ -1,0 +1,22 @@
+,total_return_pct,sharpe,paper_total_return_pct,verdict
+0,2251.86,1.34236,2820,partially reproduced
+0.002,1843.13,1.26486,2310,partially reproduced
+0.004,1505,1.18735,1880,partially reproduced
+0.006,1225.63,1.10987,1540,partially reproduced
+0.008,995.137,1.03257,1250,partially reproduced
+0.01,804.689,0.955352,1020,partially reproduced
+0.012,647.342,0.878214,820,partially reproduced
+0.014,517.274,0.801125,660,partially reproduced
+0.016,409.793,0.72412,530,partially reproduced
+0.018,321.089,0.647278,420,partially reproduced
+0.02,247.798,0.570547,330,partially reproduced
+0.022,187.209,0.493881,250,partially reproduced
+0.024,137.223,0.417421,190,partially reproduced
+0.026,96.0147,0.341269,130,partially reproduced
+0.028,61.8609,0.265018,90,partially reproduced
+0.03,33.6225,0.18882,60,partially reproduced
+0.032,10.4432,0.113254,30,not reproduced
+0.034,-8.85602,0.0372393,10,not reproduced
+0.036,-24.7101,-0.0382237,0,not reproduced
+0.038,-37.8481,-0.11378,-20,not reproduced
+0.04,-48.7367,-0.189517,-40,partially reproduced

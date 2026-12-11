@@ -44,6 +44,6 @@ def market_bars(request) -> pd.DataFrame:
     path = request.config.cache.mkdir("market") / "spy_slice.pkl"
     if path.exists():
         return pd.read_pickle(path)
-    bars = load_intraday("SPY", "2021-12-01", "2022-03-31")
+    bars = load_intraday("SPY", "2021-12-01", "2022-03-31", adjust_dividends=False)
     bars.to_pickle(path)
     return bars

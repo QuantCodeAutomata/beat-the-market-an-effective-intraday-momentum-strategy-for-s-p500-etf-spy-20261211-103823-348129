@@ -1,0 +1,10 @@
+,n,mean_bps,t_stat,hit_ratio,sharpe,paper_n,paper_mean_bps,paper_t,paper_hit,paper_sharpe,verdict_mean_bps
+Unconditional,2622,11.4637,4.97302,0.42868,1.54172,2620,12,5.34,0.43,1.7,reproduced
+NR4,658,22.8138,5.02062,0.446809,3.10702,660,22,5.14,0.45,3.2,reproduced
+NR7,361,13.803,2.55306,0.418283,2.13308,367,16,3.07,0.43,2.5,partially reproduced
+ID,259,7.94068,1.27456,0.416988,1.25722,260,5,0.85,0.41,0.8,not reproduced
+OD,264,3.90593,0.591574,0.397727,0.577973,260,7,1.05,0.43,1,partially reproduced
+Triangle,668,16.278,3.62239,0.437126,2.22488,664,14,3.19,0.43,2,partially reproduced
+Trend,215,-7.87674,-0.905952,0.376744,-0.980814,215,-2,-0.24,0.4,-0.3,not reproduced
+BigTail,111,21.2889,1.65684,0.459459,2.49644,85,19,1.17,0.47,2,partially reproduced
+StrongWeakClosure,754,6.11299,1.37334,0.403183,0.793948,422,14,2.04,0.43,1.6,not reproduced

@@ -65,7 +65,8 @@ def daily_patterns(panel: Panel) -> pd.DataFrame:
     """Boolean pattern flags of paper Section 4.2 on the daily OHLC of the regular session.
 
     'Percentile of the daily range' is read as the position of a price inside that day's
-    high-low range, (P - Low) / (High - Low).
+    high-low range, (P - Low) / (High - Low). Triangle is read as the day's high below the higher
+    and its low above the lower of the previous two days' highs/lows (inside the 2-day envelope).
     """
     high, low = np.nanmax(panel.high, axis=1), np.nanmin(panel.low, axis=1)
     h, l_ = pd.Series(high, panel.dates), pd.Series(low, panel.dates)
@@ -83,7 +84,7 @@ def daily_patterns(panel: Panel) -> pd.DataFrame:
         "NR7": rng <= rng.rolling(7).min(),
         "ID": (h < h1) & (l_ > l1),
         "OD": (h > h1) & (l_ < l1),
-        "Triangle": (h < h1) & (h < h2) & (l_ > l1) & (l_ > l2),
+        "Triangle": (h < np.maximum(h1, h2)) & (l_ > np.minimum(l1, l2)),
         "Trend": (bull_trend | bear_trend) & (rng > mean_range),
         "BigTail": hammer | reverse,
         "StrongWeakClosure": (pos_close > config.STRONG_CLOSE_PCT) | (pos_close < config.WEAK_CLOSE_PCT),
@@ -95,7 +96,7 @@ def pattern_table(ret: pd.Series, patterns: pd.DataFrame, n_trades: pd.Series, l
     traded = ret[n_trades.reindex(ret.index) > 0]
     rows = {"Unconditional": conditional_stats(traded)}
     for name in patterns.columns:
-        flag = patterns[name].shift(lag).reindex(traded.index).fillna(False).astype(bool)
+        flag = patterns[name].shift(lag).reindex(traded.index).eq(True)
         rows[name] = conditional_stats(traded[flag])
     return pd.DataFrame(rows).T
 
