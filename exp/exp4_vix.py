@@ -14,6 +14,9 @@ def main() -> None:
     res = run_backtest(inputs, stop_mode="band_vwap", sizing="dynamic")
     vix = load_daily("^VIX", config.SAMPLE_START, config.SAMPLE_END_MAIN, source="yahoo")["open"]
     table = vix_conditional_sharpe(res.daily["ret"], vix, config.VIX_THRESHOLDS)
+    traded = vix_conditional_sharpe(res.daily["ret"][res.daily["n_trades"] > 0], vix, config.VIX_THRESHOLDS)
+    table["n_traded_days"] = traded["n"]
+    table["sharpe_traded_days"] = traded["sharpe"]
     table["paper_sharpe"] = pd.Series(reference.VIX_SHARPE)
     table["verdict"] = [verdict(s, p) for s, p in zip(table["sharpe"], table["paper_sharpe"])]
     save_table("exp4_vix_conditional_sharpe", table)

@@ -1,24 +1,24 @@
-,n,sharpe,paper_sharpe,verdict
-6,4265,1.20672,1.48,partially reproduced
-8,4265,1.20672,1.83,partially reproduced
-10,4206,1.22992,1.92,partially reproduced
-12,3969,1.29419,1.96,partially reproduced
-14,3250,1.38564,2.01,partially reproduced
-16,2663,1.56634,2.17,partially reproduced
-18,2084,1.51751,2.19,partially reproduced
-20,1681,1.32044,2.22,partially reproduced
-22,1327,1.71147,2.16,partially reproduced
-24,990,1.40633,2.32,partially reproduced
-26,729,1.19979,2.45,not reproduced
-28,562,1.12097,2.79,not reproduced
-30,440,1.03353,2.58,not reproduced
-32,344,1.2926,2.54,partially reproduced
-34,269,2.39886,2.63,reproduced
-36,231,1.74592,2.91,partially reproduced
-38,203,2.00292,3.46,partially reproduced
-40,181,1.90447,3.6,partially reproduced
-42,153,2.47647,3.26,partially reproduced
-44,125,2.36019,2.75,partially reproduced
-46,98,2.50096,2.81,partially reproduced
-48,89,2.65003,2.72,reproduced
-50,76,2.48702,2.04,partially reproduced
+,n,sharpe,n_traded_days,sharpe_traded_days,paper_sharpe,verdict
+6,4265,1.20672,2622,1.54172,1.48,partially reproduced
+8,4265,1.20672,2622,1.54172,1.83,partially reproduced
+10,4206,1.22992,2585,1.57169,1.92,partially reproduced
+12,3969,1.29419,2453,1.64949,1.96,partially reproduced
+14,3250,1.38564,2024,1.75975,2.01,partially reproduced
+16,2663,1.56634,1660,1.98952,2.17,partially reproduced
+18,2084,1.51751,1307,1.92116,2.19,partially reproduced
+20,1681,1.32044,1041,1.68122,2.22,partially reproduced
+22,1327,1.71147,824,2.17916,2.16,partially reproduced
+24,990,1.40633,621,1.77928,2.32,partially reproduced
+26,729,1.19979,473,1.49125,2.45,not reproduced
+28,562,1.12097,366,1.39026,2.79,not reproduced
+30,440,1.03353,289,1.27592,2.58,not reproduced
+32,344,1.2926,223,1.60706,2.54,partially reproduced
+34,269,2.39886,173,3.00737,2.63,reproduced
+36,231,1.74592,146,2.20112,2.91,partially reproduced
+38,203,2.00292,127,2.5407,3.46,partially reproduced
+40,181,1.90447,116,2.38493,3.6,partially reproduced
+42,153,2.47647,100,3.07793,3.26,partially reproduced
+44,125,2.36019,82,2.925,2.75,partially reproduced
+46,98,2.50096,63,3.13219,2.81,partially reproduced
+48,89,2.65003,56,3.35761,2.72,reproduced
+50,76,2.48702,48,3.14011,2.04,partially reproduced
