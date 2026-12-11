@@ -26,7 +26,7 @@ import pandas as pd
 from src import config
 from src.panel import Panel, checkpoint_prices, checkpoint_vwap, daily_returns
 
-STOP_MODES = ("opposite_band", "band_vwap", "vwap_only")
+STOP_MODES = ("opposite_band", "band_only", "band_vwap", "vwap_only")
 SIZINGS = ("fixed", "dynamic")
 DIRECTIONS = ("both", "long_only", "short_only")
 
@@ -110,6 +110,8 @@ def _next_position(pos: int, p: float, ub: float, lb: float, vwap: float, stop_m
         return pos
     if stop_mode == "band_vwap":
         stop_long, stop_short = max(ub, vwap), min(lb, vwap)
+    elif stop_mode == "band_only":
+        stop_long, stop_short = ub, lb
     else:
         stop_long, stop_short = vwap, vwap
     if pos == 1:
