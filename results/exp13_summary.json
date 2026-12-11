@@ -1,0 +1,8 @@
+{
+  "n_quarters": 69,
+  "n_sp500_negative": 22,
+  "n_negative_with_positive_strategy": 21,
+  "worst10_all_positive": true,
+  "corr_quarterly": -0.380421278566614,
+  "corr_quarterly_negative_market": -0.26393973519568087
+}

@@ -1,0 +1,5 @@
+,total_return_pct,irr,sharpe,alpha_annualized,alpha_p,avg_total_cost_per_share_per_fill,paper_sharpe
+flat_0.001,1583.55,0.18155,1.20672,0.183876,2.57805e-07,0.0045,1.33
+istar_annual_decimal,1268,0.167149,1.12265,0.171623,1.53884e-06,0.00814096,1.17
+istar_daily_decimal,1670.14,0.185057,1.22706,0.18684,1.64363e-07,0.00425627,1.17
+istar_annual_percent,3.83105,0.00222379,0.0889075,0.0195196,0.589403,0.0328335,1.17

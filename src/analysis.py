@@ -131,22 +131,26 @@ def compound_pct(x: pd.Series) -> float:
     return float(((1.0 + x).prod() - 1.0) * 100.0)
 
 
-def istar_slippage_fn(inputs: Inputs, panel: Panel) -> Callable[[float, float, int], float]:
+def istar_slippage_fn(inputs: Inputs, panel: Panel, sigma_units: str = config.ISTAR_SIGMA_UNITS) -> Callable[[float, float, int], float]:
     """I-Star market impact (FAQ Q15): I*_bp = a1 (Q/ADV)^a2 sigma^a3, cost = price * I*_bp / 1e4.
 
-    ADV and sigma use the previous ISTAR_WINDOW sessions only. Sigma is the annualised
-    decimal volatility of daily returns (units not specified in the paper).
+    ADV and sigma use the previous ISTAR_WINDOW sessions only. ``sigma_units`` selects the unit of
+    sigma (the paper does not specify it): 'annual_decimal', 'daily_decimal' or 'annual_percent'.
     """
     daily_volume = pd.Series(np.nansum(panel.volume, axis=1), panel.dates)
     adv = daily_volume.rolling(config.ISTAR_WINDOW).mean().shift(1).to_numpy()
     vol = pd.Series(inputs.ret).rolling(config.ISTAR_WINDOW).std().shift(1).to_numpy()
-    if config.ISTAR_SIGMA_ANNUALIZE:
+    if sigma_units == "annual_decimal":
         vol = vol * np.sqrt(config.TRADING_DAYS_PER_YEAR)
+    elif sigma_units == "annual_percent":
+        vol = vol * np.sqrt(config.TRADING_DAYS_PER_YEAR) * 100.0
+    elif sigma_units != "daily_decimal":
+        raise ValueError(f"unknown sigma_units {sigma_units}")
 
     def fn(shares: float, price: float, day: int) -> float:
         if not np.isfinite(adv[day]) or not np.isfinite(vol[day]) or shares <= 0:
             return 0.0
-        bp = config.ISTAR_A1 * (shares / adv[day]) ** config.ISTAR_A2 * (vol[day] * 100.0) ** config.ISTAR_A3
+        bp = config.ISTAR_A1 * (shares / adv[day]) ** config.ISTAR_A2 * vol[day] ** config.ISTAR_A3
         return price * bp / 1e4
 
     return fn
@@ -160,7 +164,7 @@ def seasonality_profile(inputs: Inputs, panel: Panel, res: BacktestResult) -> pd
     grid = np.arange(0, config.SESSION_MINUTES + 1, step)
     close = pd.DataFrame(panel.close.T).ffill().to_numpy().T
     day_index = {d: i for i, d in enumerate(inputs.dates)}
-    sums, counts = np.zeros(len(grid)), np.zeros(len(grid))
+    sums, counts, aum_sums = np.zeros(len(grid)), np.zeros(len(grid)), np.zeros(len(grid))
     trades = res.trades
     n_days = len(res.daily)
     for _, t in trades.iterrows():
@@ -173,9 +177,11 @@ def seasonality_profile(inputs: Inputs, panel: Panel, res: BacktestResult) -> pd
             px = t["entry_price"] if m == t["entry_minute"] else (
                 t["exit_price"] if m >= t["exit_minute"] else close[d, m - 1])
             sums[k] += t["side"] * (px / t["entry_price"] - 1.0) * 100.0
+            aum_sums[k] += t["side"] * (px - t["entry_price"]) * t["shares"] / t["aum_prev"] * 100.0
             counts[k] += 1
     labels = [f"{(config.OPEN_MINUTE + int(m)) // 60:02d}:{(config.OPEN_MINUTE + int(m)) % 60:02d}" for m in grid]
     # every session counts in the denominator: flat sessions contribute zero return
     return pd.DataFrame({"avg_return_pct_all_days": sums / n_days,
+                         "avg_return_pct_of_aum_all_days": aum_sums / n_days,
                          "avg_return_pct_open_positions": np.divide(sums, counts, out=np.zeros_like(sums), where=counts > 0),
                          "n_position_observations": counts}, index=labels)

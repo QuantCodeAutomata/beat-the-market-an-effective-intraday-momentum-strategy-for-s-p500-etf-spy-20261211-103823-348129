@@ -60,7 +60,7 @@ ISTAR_A1 = 687.0  # I-Star parameter a1, large-cap (FAQ Q15)
 ISTAR_A2 = 0.70  # I-Star exponent on Q/ADV (FAQ Q15)
 ISTAR_A3 = 0.72  # I-Star exponent on sigma (FAQ Q15)
 ISTAR_WINDOW = 30  # trading days for ADV and sigma (FAQ Q15)
-ISTAR_SIGMA_ANNUALIZE = True  # sigma as annualised decimal volatility (NS: convention)
+ISTAR_SIGMA_UNITS = "annual_decimal"  # unit of sigma in I-Star: annualised decimal volatility (NS: convention)
 
 # ---------------------------------------------------------------- exp_16 (FAQ Q18)
 SEASONALITY_STEP_MINUTES = 15  # grid of the time-of-day profile (FAQ Q18)

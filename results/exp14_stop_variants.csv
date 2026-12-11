@@ -1,0 +1,5 @@
+,total_return_pct,irr,volatility,sharpe,hit_ratio,max_drawdown,n_trades,paper_total_return_pct,paper_irr,paper_vol,paper_sharpe,paper_hit,paper_mdd,paper_n_trades,verdict_sharpe
+opposite_band_fixed,197.326,0.063887,0.105448,0.640337,0.534191,-0.190089,5730,169,0.058,0.107,0.58,0.54,-0.21,,partially reproduced
+band_vwap_fixed,343.349,0.0883206,0.077056,1.13685,0.430515,-0.117927,7834,393,0.095,0.076,1.23,0.44,-0.12,,reproduced
+band_vwap_dynamic,1867.33,0.184502,0.147012,1.22487,0.430515,-0.28632,7834,2382,0.199,0.143,1.35,0.44,-0.25,7964,reproduced
+vwap_only_dynamic,1401.62,0.166455,0.158067,1.05267,0.454044,-0.318252,6620,1846,0.183,0.155,1.17,0.46,-0.27,6728,partially reproduced
