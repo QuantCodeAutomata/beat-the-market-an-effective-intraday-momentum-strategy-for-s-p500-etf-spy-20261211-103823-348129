@@ -1,0 +1,17 @@
+,replication,paper,verdict
+total_return,3.3431439189999708,3.8,partially reproduced
+irr,0.09064906782482574,0.097,reproduced
+volatility,0.07793401157920558,0.077,reproduced
+sharpe,1.1523428592892622,1.24,reproduced
+hit_ratio,0.4286803966437834,0.43,reproduced
+max_drawdown,-0.11792665097038263,-0.12,reproduced
+skewness,1.717205442496281,1.29,partially reproduced
+worst_day,-0.04780007633720681,-0.048,reproduced
+best_day,0.051132007605617535,0.051,reproduced
+alpha_annualized,0.09289376732386581,0.099,reproduced
+beta,-0.03412146189227626,-0.03,partially reproduced
+n_trades,7570,7668,reproduced
+trade_hit_ratio,0.37331571994715984,0.37,reproduced
+avg_pnl_per_share,0.0896940819022461,0.09,reproduced
+worst_trade,-0.03879260930570446,-0.04,reproduced
+best_trade,0.04523999001769206,0.046,reproduced

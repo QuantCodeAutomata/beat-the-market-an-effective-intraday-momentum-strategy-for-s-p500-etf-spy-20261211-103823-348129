@@ -16,7 +16,7 @@ PANEL_CACHE = Path(os.environ.get("QCA_CACHE_DIR", "/tmp/qca_cache"))  # outside
 
 def load_inputs(ticker: str = config.TICKER, start: str = config.SAMPLE_START,
                 end: str = config.SAMPLE_END_MAIN, window_end: str = config.SAMPLE_END_EXTENDED,
-                adjust_dividends: bool = True) -> tuple[Inputs, Panel]:
+                adjust_dividends: bool = config.ADJUST_DIVIDENDS) -> tuple[Inputs, Panel]:
     """Strategy inputs for ``ticker`` over [start, end].
 
     Bars are loaded over [start, window_end] so that the dividend adjustment of every study

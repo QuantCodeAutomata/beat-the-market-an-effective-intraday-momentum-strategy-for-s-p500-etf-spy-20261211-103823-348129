@@ -69,3 +69,7 @@ SEASONALITY_STEP_MINUTES = 15  # grid of the time-of-day profile (FAQ Q18)
 CROSS_ASSET_TICKERS = ["SPY", "QQQ", "BITO", "SOXX", "GLD", "AAPL", "NVDA", "TSLA", "AMD"]
 CROSS_ASSET_START = "2018-01-01"  # FAQ Q12
 CROSS_ASSET_END = "2024-08-31"  # FAQ Q12
+
+# Price convention: the paper reports raw SPY prices (e.g. 456.7 on 20-Jan-2022) and a buy-and-hold
+# return of 227%, i.e. prices not adjusted for dividends (Section 3 case studies, Table 1).
+ADJUST_DIVIDENDS = False

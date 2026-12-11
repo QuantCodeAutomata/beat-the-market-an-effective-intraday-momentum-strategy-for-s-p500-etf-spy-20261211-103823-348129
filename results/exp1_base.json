@@ -1,0 +1,82 @@
+{
+  "strategy": {
+    "total_return": 2.0845576139999924,
+    "irr": 0.06881919709841156,
+    "volatility": 0.10668605867464945,
+    "sharpe": 0.6775085738258246,
+    "hit_ratio": 0.5354691075514875,
+    "hit_ratio_all_days": 0.32919109026963655,
+    "max_drawdown": -0.19008942581912308,
+    "skewness": -1.003046320116283,
+    "worst_day": -0.0909416586436339,
+    "best_day": 0.061127611016230245,
+    "n_days": 4265
+  },
+  "trades": {
+    "n_trades": 5520,
+    "n_round_trips": 2760,
+    "trades_per_day": 1.2942555685814772,
+    "trade_hit_ratio": 0.5307971014492754,
+    "avg_pnl_per_share": 0.10045971014492744,
+    "worst_trade": -0.08171608989489065,
+    "worst_trade_date": "2008-11-13",
+    "best_trade": 0.061127611016230245,
+    "best_trade_date": "2008-10-13"
+  },
+  "regression": {
+    "alpha_annualized": 0.07735447319541518,
+    "alpha_t": 2.9980273602788916,
+    "alpha_p": 0.002733014530586565,
+    "beta": -0.05608040710061454,
+    "beta_t": -6.919078275532773,
+    "beta_p": 5.2235157482729716e-12,
+    "r_squared": 0.01110532298889133,
+    "n_obs": 4265
+  },
+  "buy_and_hold": {
+    "total_return": 2.287753765553373,
+    "irr": 0.07285565362407875,
+    "volatility": 0.20047587175773418,
+    "sharpe": 0.4512904214599594,
+    "hit_ratio": 0.5426958362738179,
+    "hit_ratio_all_days": 0.5409144196951934,
+    "max_drawdown": -0.5647976472092575,
+    "skewness": -0.22061011179262224,
+    "worst_day": -0.1163400140257631,
+    "best_day": 0.11517797921733375,
+    "n_days": 4265
+  },
+  "case_study_2022-01-20": {
+    "day_return": -0.021857761727690474,
+    "n_trades": 1,
+    "trade1": {
+      "side": 1,
+      "entry_time": "10:00",
+      "exit_time": "16:00",
+      "entry_price": 456.71,
+      "exit_price": 446.79
+    }
+  },
+  "case_study_2022-01-31": {
+    "day_return": 0.01225686851599796,
+    "n_trades": 1,
+    "trade1": {
+      "side": 1,
+      "entry_time": "10:30",
+      "exit_time": "16:00",
+      "entry_price": 444.37,
+      "exit_price": 449.79
+    }
+  },
+  "case_study_2022-04-29": {
+    "day_return": 0.021494560358662228,
+    "n_trades": 1,
+    "trade1": {
+      "side": -1,
+      "entry_time": "10:30",
+      "exit_time": "16:00",
+      "entry_price": 421.18,
+      "exit_price": 412.05
+    }
+  }
+}

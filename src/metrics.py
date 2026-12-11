@@ -36,7 +36,8 @@ def performance_stats(ret: pd.Series) -> dict:
         "irr": float(equity.iloc[-1] ** (1.0 / years) - 1.0),
         "volatility": float(std * np.sqrt(config.TRADING_DAYS_PER_YEAR)),
         "sharpe": float(ret.mean() / std * np.sqrt(config.TRADING_DAYS_PER_YEAR)) if std > 0 else float("nan"),
-        "hit_ratio": float((ret > 0).mean()),
+        "hit_ratio": float((ret > 0).sum() / max(int((ret != 0).sum()), 1)),  # share of days with a non-zero PnL
+        "hit_ratio_all_days": float((ret > 0).mean()),
         "max_drawdown": float(((equity.to_numpy() - peak) / peak).min()),
         "skewness": float(stats.skew(ret, bias=False)),
         "worst_day": float(ret.min()),
@@ -51,8 +52,9 @@ def trade_stats(trades: pd.DataFrame, n_days: int) -> dict:
         return {"n_trades": 0}
     worst, best = trades.loc[trades["ret_aum"].idxmin()], trades.loc[trades["ret_aum"].idxmax()]
     return {
-        "n_trades": int(len(trades)),
-        "trades_per_day": float(len(trades) / n_days),
+        "n_trades": int(2 * len(trades)),  # entry and exit fills, the paper's trade count convention
+        "n_round_trips": int(len(trades)),
+        "trades_per_day": float(2 * len(trades) / n_days),
         "trade_hit_ratio": float((trades["pnl"] > 0).mean()),
         "avg_pnl_per_share": float(trades["pnl_per_share"].mean()),
         "worst_trade": float(worst["ret_aum"]),

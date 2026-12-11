@@ -1,0 +1,9 @@
+,replication,paper,verdict
+total_return,2.287753765553373,2.27,reproduced
+irr,0.07285565362407875,0.072,reproduced
+volatility,0.20047587175773418,0.202,reproduced
+sharpe,0.4512904214599594,0.45,reproduced
+hit_ratio,0.5426958362738179,0.54,reproduced
+max_drawdown,-0.5647976472092575,-0.56,reproduced
+worst_day,-0.1163400140257631,-0.109,reproduced
+best_day,0.11517797921733375,0.145,partially reproduced

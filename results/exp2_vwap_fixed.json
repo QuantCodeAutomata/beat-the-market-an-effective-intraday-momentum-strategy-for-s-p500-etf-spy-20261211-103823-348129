@@ -1,0 +1,82 @@
+{
+  "strategy": {
+    "total_return": 3.3431439189999708,
+    "irr": 0.09064906782482574,
+    "volatility": 0.07793401157920558,
+    "sharpe": 1.1523428592892622,
+    "hit_ratio": 0.4286803966437834,
+    "hit_ratio_all_days": 0.26354044548651817,
+    "max_drawdown": -0.11792665097038263,
+    "skewness": 1.717205442496281,
+    "worst_day": -0.04780007633720681,
+    "best_day": 0.051132007605617535,
+    "n_days": 4265
+  },
+  "trades": {
+    "n_trades": 7570,
+    "n_round_trips": 3785,
+    "trades_per_day": 1.7749120750293084,
+    "trade_hit_ratio": 0.37331571994715984,
+    "avg_pnl_per_share": 0.0896940819022461,
+    "worst_trade": -0.03879260930570446,
+    "worst_trade_date": "2020-03-18",
+    "best_trade": 0.04523999001769206,
+    "best_trade_date": "2008-10-15"
+  },
+  "regression": {
+    "alpha_annualized": 0.09289376732386581,
+    "alpha_t": 4.920075979108478,
+    "alpha_p": 8.977348130412889e-07,
+    "beta": -0.03412146189227626,
+    "beta_t": -5.75307174629653,
+    "beta_p": 9.37776843636793e-09,
+    "r_squared": 0.007704162193910347,
+    "n_obs": 4265
+  },
+  "buy_and_hold": {
+    "total_return": 2.287753765553373,
+    "irr": 0.07285565362407875,
+    "volatility": 0.20047587175773418,
+    "sharpe": 0.4512904214599594,
+    "hit_ratio": 0.5426958362738179,
+    "hit_ratio_all_days": 0.5409144196951934,
+    "max_drawdown": -0.5647976472092575,
+    "skewness": -0.22061011179262224,
+    "worst_day": -0.1163400140257631,
+    "best_day": 0.11517797921733375,
+    "n_days": 4265
+  },
+  "case_20Jan2022_opposite_band": {
+    "day_return": -0.021857761727690474,
+    "n_trades": 1,
+    "trade1": {
+      "side": 1,
+      "entry_time": "10:00",
+      "exit_time": "16:00",
+      "entry_price": 456.71,
+      "exit_price": 446.79
+    }
+  },
+  "case_20Jan2022_band_only": {
+    "day_return": -0.0031475883366172087,
+    "n_trades": 1,
+    "trade1": {
+      "side": 1,
+      "entry_time": "10:00",
+      "exit_time": "14:00",
+      "entry_price": 456.71,
+      "exit_price": 455.29
+    }
+  },
+  "case_20Jan2022_band_vwap": {
+    "day_return": -0.0031475883366172087,
+    "n_trades": 1,
+    "trade1": {
+      "side": 1,
+      "entry_time": "10:00",
+      "exit_time": "14:00",
+      "entry_price": 456.71,
+      "exit_price": 455.29
+    }
+  }
+}
