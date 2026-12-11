@@ -232,7 +232,12 @@ def load_intraday(ticker: str, start_date: str, end_date: str, adjust_dividends:
     close, both loaded over the full window, so every minute bar carries the factor of one
     common window end.
     """
-    windows = _quarter_windows(start_date, end_date)
+    # Instruments listed after start_date: begin at the first daily bar, since an all-empty
+    # minute window is a Dataloader error.
+    daily, _ = load_ohlcv([ticker], start_date, end_date, "1d", adjust_dividends=False,
+                          identity_date=end_date, yahoo_backstop=False)
+    first_day = max(pd.Timestamp(start_date), daily["date"].min()).strftime("%Y-%m-%d")
+    windows = _quarter_windows(first_day, end_date)
 
     def fetch(window: tuple[str, str]) -> pd.DataFrame:
         bars, _ = load_ohlcv([ticker], window[0], window[1], "1m", adjust_dividends=False,
